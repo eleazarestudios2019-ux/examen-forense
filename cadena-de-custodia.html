@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Informática Forense | Cadena de custodia</title>
+<meta name="description" content="Etapas de una investigación forense, tipos de evidencia digital, preservación, caso ficticio y formulario de cadena de custodia completado.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav" aria-label="Menú principal">
+    <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"> Portal Informática Forense</a>
+    <a class="item" href="index.html">Inicio</a>
+    <a class="item" href="fundamentos.html">Fundamentos</a>
+    <a class="item" href="cadena-de-custodia.html" aria-current="page">Cadena de custodia</a>
+    <a class="item" href="adquisicion-y-analisis.html">Adquisición y análisis</a>
+  </nav>
+
+  <header class="top">
+    <div class="eyebrow">Página 2 de 3 · Investigación forense</div>
+    <h1>Investigación forense y cadena de custodia</h1>
+    <p class="lead">El camino que recorre una evidencia desde la escena hasta el informe, y el registro que demuestra que nadie la alteró en el trayecto.</p>
+    <span class="fict">Caso, personas y datos ficticios</span>
+    <ul class="toc" aria-label="Contenido de la página">
+      <li><a href="#etapas">Etapas</a></li>
+      <li><a href="#tipos">Tipos de evidencia</a></li>
+      <li><a href="#preservacion">Preservación</a></li>
+      <li><a href="#caso">Caso ficticio</a></li>
+      <li><a href="#formulario">Formulario de custodia</a></li>
+      <li><a href="#referencias">Referencias</a></li>
+    </ul>
+  </header>
+
+  <section id="etapas">
+    <h2>Etapas generales de una investigación</h2>
+    <p>Las normas y guías describen fases parecidas con nombres distintos. Aquí se resumen en seis (ISO/IEC, 2012; Kent et al., 2006).</p>
+    <ol class="steps">
+      <li><strong>Identificación.</strong> Se reconoce qué dispositivos o datos pueden contener evidencia y se documenta la escena.</li>
+      <li><strong>Preservación.</strong> Se protege la escena y los equipos para que nada cambie: se aíslan, se fotografían y se evita encenderlos o apagarlos sin criterio.</li>
+      <li><strong>Recolección y adquisición.</strong> Se retiran los elementos con su registro y se obtiene la imagen forense con verificación de hash.</li>
+      <li><strong>Examen.</strong> Se extraen los datos relevantes de las copias de trabajo.</li>
+      <li><strong>Análisis.</strong> Se interpretan los datos, se relacionan y se evalúan las hipótesis.</li>
+      <li><strong>Informe.</strong> Se presenta lo observado, la interpretación y las limitaciones.</li>
+    </ol>
+
+    <h3>Identificar y documentar una escena (simulada)</h3>
+    <p>Antes de tocar nada se registra el estado del lugar. Lo básico es:</p>
+    <ul>
+      <li>Fotografiar los equipos desde varios ángulos, con sus cables, pantallas y etiquetas.</li>
+      <li>Anotar si cada equipo está encendido o apagado y qué muestra la pantalla.</li>
+      <li>Dibujar un croquis con la ubicación de los dispositivos.</li>
+      <li>Registrar marca, modelo y número de serie, la fecha y hora de la observación, y quién la hizo.</li>
+    </ul>
+  </section>
+
+  <section id="tipos">
+    <h2>Tipos de evidencia digital</h2>
+    <p>Se clasifica según su <strong>volatilidad</strong> (si desaparece al perder energía) y su <strong>naturaleza</strong> (el soporte físico o los datos lógicos que contiene).</p>
+    <div class="tablebox">
+      <table>
+        <caption>Clasificación de la evidencia digital</caption>
+        <thead><tr><th>Tipo</th><th>Qué es</th><th>Ejemplos</th><th>Precaución</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill vol">Volátil</span></td><td>Se pierde al apagar o al pasar el tiempo.</td><td>Contenido de la RAM, procesos activos, conexiones de red abiertas.</td><td>Se captura primero, siguiendo el orden de volatilidad (Brezinski y Killalea, 2002).</td></tr>
+          <tr><td><span class="pill nov">No volátil</span></td><td>Permanece sin energía.</td><td>Discos, unidades USB, tarjetas de memoria.</td><td>Se protege contra escritura y se copia con hash.</td></tr>
+          <tr><td><strong>Física</strong></td><td>El objeto que contiene los datos.</td><td>Laptop, teléfono, disco duro, memoria USB.</td><td>Se etiqueta, se embala y se registra su estado.</td></tr>
+          <tr><td><strong>Lógica</strong></td><td>La información que contiene el objeto.</td><td>Archivos, correos, registros, metadatos.</td><td>Se trabaja sobre copias, nunca sobre el original.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="preservacion">
+    <h2>Preservación, conservación, registro y cadena de custodia</h2>
+    <div class="grid3">
+      <div class="def"><h3>Preservación</h3><p>Impedir cambios desde el primer momento: aislar el dispositivo y evitar escribir en él.</p></div>
+      <div class="def"><h3>Conservación</h3><p>Guardar el original sellado, en un lugar con acceso controlado y condiciones adecuadas, mientras dure el caso.</p></div>
+      <div class="def"><h3>Registro</h3><p>Anotar cada acción: qué se hizo, con qué herramienta, quién y cuándo.</p></div>
+      <div class="def"><h3>Cadena de custodia</h3><p>Documento que acompaña a cada elemento y reúne a todas las personas que lo tuvieron, sin huecos en el tiempo.</p></div>
+    </div>
+    <div class="callout"><p>Un hueco en la cadena, por ejemplo un periodo en que nadie sabe dónde estuvo el equipo, puede bastar para cuestionar toda la evidencia.</p></div>
+  </section>
+
+  <section id="caso">
+    <h2>Caso ficticio: CF-2026-002</h2>
+    <div class="case">
+      <dl>
+        <dt>Escenario</dt><dd>En la oficina de contabilidad de «Servicios Ejemplo S. A.», una empresa inventada, se detecta que un archivo con proyecciones de ventas salió de la red antes de ser publicado.</dd>
+        <dt>Fecha</dt><dd>09/11/2026, 09:15 (UTC−5)</dd>
+        <dt>Autorización</dt><dd>Solicitud escrita de la gerencia ficticia para examinar los equipos de la oficina.</dd>
+        <dt>Escena</dt><dd>Un escritorio con una laptop encendida, una memoria USB conectada y un teléfono sobre la mesa.</dd>
+      </dl>
+      <h3>Elementos de evidencia identificados</h3>
+      <div class="tablebox">
+        <table>
+          <caption>Evidencias del caso CF-2026-002</caption>
+          <thead><tr><th>ID</th><th>Elemento</th><th>Tipo</th><th>Estado al recibirlo</th></tr></thead>
+          <tbody>
+            <tr><td><code>E-001</code></td><td>Laptop «Equipo B», marca y número de serie inventados</td><td>Física; contiene evidencia lógica y volátil</td><td>Encendida, sesión abierta</td></tr>
+            <tr><td><code>E-002</code></td><td>Memoria USB de 32 GB, etiqueta «USB-07»</td><td>Física; evidencia lógica no volátil</td><td>Conectada a la laptop</td></tr>
+            <tr><td><code>E-003</code></td><td>Teléfono «Móvil C»</td><td>Física; evidencia lógica</td><td>Apagado, sin daños visibles</td></tr>
+            <tr><td><code>E-004</code></td><td>Correo exportado con cabeceras completas</td><td>Lógica, no volátil</td><td>Archivo guardado en un medio de trabajo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Orden de actuación: primero se captura la memoria de la laptop porque es volátil (E-001), luego se adquiere la imagen de su disco y de la USB (E-002), y después se pasa al teléfono y al correo.</p>
+    </div>
+  </section>
+
+  <section id="formulario">
+    <h2>Formulario de cadena de custodia (completado con datos inventados)</h2>
+    <div class="form">
+      <h3>Formulario de custodia · Caso CF-2026-002 · Elemento E-001</h3>
+      <dl>
+        <dt>Descripción</dt><dd>Laptop «Equipo B», color gris, con un rasguño en la tapa. Número de serie ficticio: SN-EJ-48213.</dd>
+        <dt>Lugar de recolección</dt><dd>Oficina de contabilidad, escritorio 3, piso 2 (ficticio).</dd>
+        <dt>Fecha y hora</dt><dd>09/11/2026, 09:40</dd>
+        <dt>Recolectado por</dt><dd>Examinador A. Rivera (nombre ficticio)</dd>
+        <dt>Condición</dt><dd>Encendida y con sesión abierta. Se fotografió la pantalla antes de capturar la memoria.</dd>
+        <dt>Embalaje</dt><dd>Bolsa antiestática sellada, precinto n.º 0417.</dd>
+        <dt>Hash de la imagen del disco</dt><dd><code>SHA-256: a4f1…9c2e</code> (valor ilustrativo)</dd>
+      </dl>
+      <div class="tablebox" style="border:0;border-top:1px solid var(--line);border-radius:0">
+        <table>
+          <caption>Registro de traspasos</caption>
+          <thead><tr><th>Fecha y hora</th><th>Entrega</th><th>Recibe</th><th>Propósito</th><th>Lugar</th><th>Firma</th></tr></thead>
+          <tbody>
+            <tr><td>09/11/2026 09:40</td><td>A. Rivera</td><td>M. Soto, custodio</td><td>Ingreso al almacén de evidencia</td><td>Laboratorio ficticio</td><td>(firma ficticia)</td></tr>
+            <tr><td>09/11/2026 11:10</td><td>M. Soto</td><td>L. Pérez, analista</td><td>Adquisición de la imagen forense</td><td>Sala de adquisición</td><td>(firma ficticia)</td></tr>
+            <tr><td>09/11/2026 15:30</td><td>L. Pérez</td><td>M. Soto</td><td>Devolución del original sellado</td><td>Almacén de evidencia</td><td>(firma ficticia)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p>Los elementos E-002, E-003 y E-004 llevarían formularios iguales a este, con sus propios datos. Si cualquier traspaso falta, el tiempo sin registro debe explicarse en el informe.</p>
+  </section>
+
+  <section id="referencias">
+    <h2>Referencias</h2>
+    <ul class="refs">
+      <li>Brezinski, D., y Killalea, T. (2002). <i>Guidelines for evidence collection and archiving</i> (RFC 3227). Internet Engineering Task Force. <a href="https://www.rfc-editor.org/info/rfc3227">https://www.rfc-editor.org/info/rfc3227</a></li>
+      <li>ISO/IEC. (2012). <i>Information technology — Security techniques — Guidelines for identification, collection, acquisition and preservation of digital evidence</i> (ISO/IEC 27037:2012). International Organization for Standardization.</li>
+      <li>Kent, K., Chevalier, S., Grance, T., y Dang, H. (2006). <i>Guide to integrating forensic techniques into incident response</i> (NIST Special Publication 800-86). National Institute of Standards and Technology. <a href="https://csrc.nist.gov/pubs/sp/800/86/final">https://csrc.nist.gov/pubs/sp/800/86/final</a></li>
+    </ul>
+  </section>
+
+  <div class="pager"><a href="fundamentos.html">← Fundamentos</a><a href="adquisicion-y-analisis.html">Adquisición y análisis →</a></div>
+  <footer>Portal Informática Forense · Eleazar A. Castañeda · Informática Forense I (INF 140), Universidad de Panamá.</footer>
+</div>
+</body>
+</html>

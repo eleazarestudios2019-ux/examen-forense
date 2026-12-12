@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Informática Forense | Adquisición y análisis</title>
+<meta name="description" content="Adquisición forense, copia bit a bit, hashes, sistemas de archivos, artefactos digitales, ficha comparativa y ejemplo ficticio de interpretación.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav" aria-label="Menú principal">
+    <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"> Portal Informática Forense</a>
+    <a class="item" href="index.html">Inicio</a>
+    <a class="item" href="fundamentos.html">Fundamentos</a>
+    <a class="item" href="cadena-de-custodia.html">Cadena de custodia</a>
+    <a class="item" href="adquisicion-y-analisis.html" aria-current="page">Adquisición y análisis</a>
+  </nav>
+
+  <header class="top">
+    <div class="eyebrow">Página 3 de 3 · Adquisición y análisis</div>
+    <h1>Adquisición y análisis de evidencia digital</h1>
+    <p class="lead">Cómo se copia un medio sin alterarlo, cómo se comprueba que la copia es fiel y qué pueden (y qué no pueden) decir los rastros que dejan el navegador, el correo y la memoria.</p>
+    <span class="fict">Todos los casos, nombres y valores de esta página son ficticios</span>
+    <ul class="toc" aria-label="Contenido de la página">
+      <li><a href="#adquisicion">Adquisición</a></li>
+      <li><a href="#hash">Funciones hash</a></li>
+      <li><a href="#archivos">Archivos y metadatos</a></li>
+      <li><a href="#artefactos">Artefactos</a></li>
+      <li><a href="#ficha">Ficha comparativa</a></li>
+      <li><a href="#ejemplo">Ejemplo ficticio</a></li>
+      <li><a href="#actividad">Actividad</a></li>
+      <li><a href="#referencias">Referencias</a></li>
+      <li><a href="#uso-ia">Uso de IA</a></li>
+    </ul>
+  </header>
+
+  <section id="adquisicion">
+    <h2>Adquisición forense, copia bit a bit e imagen forense</h2>
+    <p>Antes de analizar, hay que obtener los datos. La <strong>adquisición forense</strong> es el proceso controlado de copiar o extraer datos de un dispositivo o medio digital sin modificar el original. Las normas internacionales la tratan como una fase propia, separada de la identificación y de la preservación (ISO/IEC, 2012), y las guías para respuesta a incidentes la describen como la fase de recolección que precede al examen y al análisis (Kent et al., 2006).</p>
+
+    <div class="grid3">
+      <div class="def">
+        <h3>Copia bit a bit</h3>
+        <p>Duplica el medio sector por sector. Incluye archivos activos, espacio vacío, archivos borrados y las estructuras del sistema de archivos. Una copia lógica, en cambio, solo toma los archivos visibles.</p>
+      </div>
+      <div class="def">
+        <h3>Imagen forense</h3>
+        <p>Es el archivo que guarda esa copia. Puede ser un volcado crudo (RAW o <code>dd</code>) o un contenedor forense como E01, que añade sumas de verificación y datos del caso.</p>
+      </div>
+      <div class="def">
+        <h3>Bloqueador de escritura</h3>
+        <p>Dispositivo o software que deja pasar lecturas y rechaza escrituras. Evita que el sistema operativo del equipo examinador modifique el original sin querer.</p>
+      </div>
+    </div>
+
+    <h3>Secuencia de una adquisición (descrita, no ejecutada)</h3>
+    <ol class="steps">
+      <li><strong>Documentar.</strong> Se anota el dispositivo, su estado, el número de serie y quién lo entrega, igual que en la cadena de custodia.</li>
+      <li><strong>Proteger contra escritura.</strong> El medio original se conecta mediante un bloqueador.</li>
+      <li><strong>Calcular el hash del original.</strong> Queda registrado antes de copiar nada.</li>
+      <li><strong>Crear la imagen.</strong> Se copia todo el medio a un archivo de imagen en un almacenamiento limpio.</li>
+      <li><strong>Calcular el hash de la imagen y compararlo.</strong> Si coinciden, la copia es idéntica. Se trabaja sobre duplicados de la imagen y el original se guarda sellado.</li>
+    </ol>
+    <div class="callout"><p><strong>Orden de volatilidad.</strong> Si el equipo está encendido, primero se capturan los datos que desaparecen más rápido, como la memoria y las conexiones activas, y después los discos (Brezinski y Killalea, 2002).</p></div>
+  </section>
+
+  <section id="hash">
+    <h2>Funciones hash e integridad</h2>
+    <p>Una función hash convierte cualquier conjunto de datos en una cadena de longitud fija. Si cambia un solo bit de la entrada, el resultado cambia por completo. Por eso sirve como huella para comparar el original con la imagen y para demostrar que nada se modificó durante el análisis (Kent et al., 2006).</p>
+
+    <div class="tablebox">
+      <table>
+        <caption>Comparación de algoritmos hash usados en informática forense</caption>
+        <thead><tr><th>Algoritmo</th><th>Longitud</th><th>Aspecto en pantalla</th><th>Uso actual</th><th>Limitación</th></tr></thead>
+        <tbody>
+          <tr><td><strong>MD5</strong></td><td>128 bits</td><td>32 caracteres hexadecimales</td><td>Verificaciones rápidas y registros heredados.</td><td>Se conocen ataques de colisión: dos entradas distintas pueden producir el mismo hash. No debe ser el único algoritmo.</td></tr>
+          <tr><td><strong>SHA-1</strong></td><td>160 bits</td><td>40 caracteres hexadecimales</td><td>Sistemas y herramientas antiguas.</td><td>También tiene colisiones demostradas. Se recomienda no usarlo solo.</td></tr>
+          <tr><td><strong>SHA-256</strong></td><td>256 bits</td><td>64 caracteres hexadecimales</td><td>Referencia recomendada para verificar imágenes y evidencias.</td><td>Calcularlo tarda más que MD5, pero en equipos actuales la diferencia casi no se nota.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout"><p><strong>Qué demuestra y qué no.</strong> El hash demuestra que dos copias son idénticas. No demuestra quién creó el archivo, cuándo se escribió su contenido ni que ese contenido sea verdadero. Eso es autenticidad, y se sostiene con otros elementos, como la cadena de custodia.</p></div>
+
+    <h3>Valores de muestra (ficticios)</h3>
+    <p>Se calcularon los tres hashes sobre una línea de texto inventada para este portal. En la segunda fila cambia una sola letra (la «F» de «Forense» pasa a minúscula) y el SHA-256 resulta totalmente distinto.</p>
+    <div class="tablebox">
+      <table>
+        <caption>Efecto avalancha con SHA-256</caption>
+        <thead><tr><th>Texto de entrada</th><th>Algoritmo</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3"><code>Evidencia ficticia 001 - Caso CF-2026-001 - Portal Informatica Forense</code></td><td>MD5</td><td class="hash">ae989d1e80aa008383b7a9e60ce36eb7</td></tr>
+          <tr><td>SHA-1</td><td class="hash">e6f93dffc84a4d14b0dfdb3852dc53da46815900</td></tr>
+          <tr><td>SHA-256</td><td class="hash">e8e109161c9f5de67332a9edf201c7d59fb3e39f69818cd2cbc026e17eb2d2c1</td></tr>
+          <tr><td><code>Evidencia ficticia 001 - Caso CF-2026-001 - Portal Informatica <b>f</b>orense</code></td><td>SHA-256</td><td class="hash">05c7ed6ec406c2a6899e488343fec07802607d71696933390c1de3d4f1bae366</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Pruébalo tú</h3>
+    <div class="lab">
+      <label for="hash-in">Texto a calcular (SHA-256, se calcula en tu navegador)</label>
+      <input id="hash-in" type="text" value="Evidencia ficticia 001 - Caso CF-2026-001 - Portal Informatica Forense" autocomplete="off" spellcheck="false">
+      <div class="out" id="hash-out" aria-live="polite">Calculando…</div>
+      <div class="status" id="hash-status" aria-live="polite"></div>
+      <div class="btnrow">
+        <button type="button" id="hash-reset">Restaurar texto original</button>
+        <button type="button" id="hash-flip">Cambiar una letra</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="archivos">
+    <h2>Sistemas de archivos, metadatos y espacio no asignado</h2>
+    <div class="grid3">
+      <div class="def"><h3>Sistema de archivos</h3><p>Organiza cómo se nombran, guardan y ubican los archivos en un volumen. Ejemplos: NTFS, exFAT, FAT32 y ext4. Cada uno guarda distintos metadatos, y eso condiciona lo que se puede reconstruir.</p></div>
+      <div class="def"><h3>Metadatos</h3><p>Datos que describen un archivo: fechas de creación, modificación y último acceso, tamaño, propietario y atributos. Permiten armar una cronología de eventos.</p></div>
+      <div class="def"><h3>Espacio no asignado</h3><p>Sectores que el sistema de archivos no asigna hoy a ningún archivo activo. Pueden contener restos de archivos eliminados que aún no se sobrescribieron.</p></div>
+    </div>
+
+    <h3>Recuperación de archivos y particiones eliminadas</h3>
+    <p>Cuando un usuario borra un archivo, normalmente el sistema marca ese espacio como disponible y no borra cada bit de inmediato. Mientras no se sobrescriba, hay dos vías de recuperación:</p>
+    <ul>
+      <li><strong>Revisar las estructuras del sistema de archivos</strong> (por ejemplo, las entradas de directorio o la tabla de particiones) para encontrar archivos o particiones eliminadas con su nombre y fechas.</li>
+      <li><strong>File carving:</strong> buscar en el espacio no asignado las firmas típicas de cada formato (el inicio y el final de un JPG, un PDF, etc.). Recupera el contenido, pero suele perder el nombre y los metadatos.</li>
+    </ul>
+    <div class="callout"><p><strong>Limitación.</strong> En unidades de estado sólido el comando TRIM puede borrar físicamente los bloques liberados, y el contenido eliminado deja de ser recuperable. Un archivo recuperado por carving puede estar incompleto o mezclado con datos de otro archivo.</p></div>
+  </section>
+
+  <section id="artefactos">
+    <h2>Artefactos digitales comunes</h2>
+    <p>Un artefacto es un rastro que deja el uso de un sistema o una aplicación. Interpretarlo exige dos preguntas: qué puede afirmarse con él y qué no.</p>
+
+    <h3>Navegadores: historial, cookies, caché, descargas y marcadores</h3>
+    <p>Muestran sitios visitados, búsquedas, archivos descargados y sesiones iniciadas. Las marcas de tiempo suelen guardarse en UTC, por lo que hay que convertirlas a la zona horaria del caso. <strong>No pueden probar qué persona estaba frente al equipo</strong>, y los borrados o el modo privado reducen lo que queda.</p>
+
+    <h3>Correo electrónico y sus metadatos</h3>
+    <p>Las cabeceras técnicas guardan la ruta por los servidores, las marcas de tiempo y los identificadores del mensaje. Las líneas <code>Received</code> se leen de abajo hacia arriba para seguir el recorrido. El campo «De» visible <strong>puede falsificarse (spoofing)</strong>, por eso se examinan las cabeceras completas y los resultados de autenticación del remitente, como SPF, DKIM y DMARC.</p>
+
+    <h3>Memoria RAM, paginación e hibernación</h3>
+    <p>La RAM guarda procesos activos, conexiones abiertas y datos de sesión. Se pierde al cortar la energía, así que es de lo primero que se captura (Brezinski y Killalea, 2002). En Windows, <code>pagefile.sys</code> guarda páginas de memoria que el sistema pasó al disco, y <code>hiberfil.sys</code> guarda una copia de la memoria al hibernar. Ambos pueden conservar fragmentos de sesiones anteriores. <strong>Limitación:</strong> reflejan un momento pasado, pueden estar incompletos y no equivalen a una captura de RAM tomada en vivo.</p>
+  </section>
+
+  <section id="ficha">
+    <h2>Ficha comparativa de artefactos</h2>
+    <p>Cinco artefactos con su fuente, su volatilidad y los límites de lo que se puede concluir.</p>
+    <div class="tablebox">
+      <table>
+        <caption>Ficha comparativa de artefactos digitales</caption>
+        <thead><tr><th>Artefacto</th><th>Dónde se encuentra</th><th>Volatilidad</th><th>Qué puede aportar</th><th>Qué no puede concluirse</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Navegador</strong><br>historial, caché, descargas</td>
+            <td>Perfil del usuario en disco (bases de datos del navegador).</td>
+            <td><span class="pill nov">No volátil</span></td>
+            <td>Sitios visitados, búsquedas, archivos descargados, horarios de actividad.</td>
+            <td>Qué persona usó el equipo. Tampoco que el usuario leyó el contenido de una página que cargó.</td>
+          </tr>
+          <tr>
+            <td><strong>Correo electrónico</strong><br>cabeceras</td>
+            <td>Cliente de correo, archivos de buzón o mensaje exportado con sus cabeceras completas.</td>
+            <td><span class="pill nov">No volátil</span></td>
+            <td>Ruta del mensaje, servidores intermedios, fechas, identificador único, resultado de autenticación.</td>
+            <td>Que el remitente mostrado sea el real, si solo se tiene el campo «De». Las cabeceras previas a un servidor intermedio pueden ser falsas.</td>
+          </tr>
+          <tr>
+            <td><strong>Memoria RAM</strong></td>
+            <td>Memoria del equipo encendido; se captura en vivo.</td>
+            <td><span class="pill vol">Volátil</span></td>
+            <td>Procesos en ejecución, conexiones de red, sesiones abiertas, datos que aún no se guardaron en disco.</td>
+            <td>Qué ocurrió antes de la captura. Se pierde al apagar y su contenido cambia mientras se copia.</td>
+          </tr>
+          <tr>
+            <td><strong>Paginación e hibernación</strong><br><code>pagefile.sys</code>, <code>hiberfil.sys</code></td>
+            <td>Raíz del volumen de Windows, en disco.</td>
+            <td><span class="pill nov">No volátil</span><br>(refleja memoria pasada)</td>
+            <td>Fragmentos de memoria de sesiones anteriores: textos, rutas, restos de procesos.</td>
+            <td>Un estado completo ni exacto del sistema. Los datos pueden ser parciales o estar sobrescritos.</td>
+          </tr>
+          <tr>
+            <td><strong>Espacio no asignado</strong></td>
+            <td>Sectores sin asignar del medio, visibles en la imagen forense.</td>
+            <td><span class="pill nov">No volátil</span></td>
+            <td>Restos de archivos eliminados recuperables por carving.</td>
+            <td>Cuándo ni quién borró el archivo. Con SSD y TRIM puede no quedar nada.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="ejemplo">
+    <h2>Ejemplo ficticio de interpretación</h2>
+    <p>Caso inventado para practicar el razonamiento. Ningún nombre, dirección ni dispositivo existe.</p>
+
+    <div class="case">
+      <dl>
+        <dt>Caso</dt><dd>CF-2026-001 (ficticio)</dd>
+        <dt>Escenario</dt><dd>Una empresa inventada, «Distribuidora Ejemplo S. A.», sospecha que un plan trimestral confidencial salió de su red.</dd>
+        <dt>Evidencia</dt><dd>Imagen forense de una laptop de oficina, «Equipo A», entregada con su formulario de cadena de custodia.</dd>
+        <dt>Verificación</dt><dd>El SHA-256 de la imagen coincide con el hash del disco original anotado en la adquisición.</dd>
+      </dl>
+
+      <div class="finding">
+        <h4>Hallazgo 1. Historial del navegador y descarga</h4>
+        <p><b>Observado:</b> el perfil «usuario1» registra la visita a <code>archivos-compartidos.example</code> y la descarga de <code>plan_trimestral.xlsx</code> el 14/03/2026 a las 14:32 (UTC−5).</p>
+        <p><b>Interpretación:</b> desde ese perfil se accedió a un servicio externo y se bajó un archivo con ese nombre.</p>
+        <p class="lim"><b>Límites:</b> no se sabe quién estaba frente al equipo. El nombre del archivo no prueba su contenido, y el historial no indica si el archivo se envió a otra persona.</p>
+      </div>
+
+      <div class="finding">
+        <h4>Hallazgo 2. Correo con remitente dudoso</h4>
+        <p><b>Observado:</b> un mensaje que dice venir de <code>gerencia@distribuidora-ejemplo.test</code> tiene una cabecera <code>Return-Path</code> con un dominio distinto y resultado de autenticación SPF «fail».</p>
+        <p><b>Interpretación:</b> es compatible con una suplantación del remitente.</p>
+        <p class="lim"><b>Límites:</b> «compatible» no es «demostrado». Una mala configuración del servidor de la empresa también puede producir ese fallo. Se necesitaría contrastar con los registros del servidor de correo.</p>
+      </div>
+
+      <div class="finding">
+        <h4>Hallazgo 3. Archivo eliminado en espacio no asignado</h4>
+        <p><b>Observado:</b> el carving recupera un archivo de hoja de cálculo parcial, sin nombre ni fechas, con texto parecido al plan.</p>
+        <p><b>Interpretación:</b> pudo existir una copia del documento que luego se eliminó.</p>
+        <p class="lim"><b>Límites:</b> al estar incompleto y sin metadatos, no se puede decir cuándo se borró, quién lo hizo ni si es el mismo documento descargado.</p>
+      </div>
+
+      <div class="finding">
+        <h4>Conclusión del ejemplo</h4>
+        <p>Los tres hallazgos son coherentes con la hipótesis de filtración, pero ninguno por sí solo la prueba. Un informe correcto describe lo observado, separa la interpretación y declara los límites, de modo que otra persona pueda repetir el análisis sobre la misma imagen y obtener el mismo resultado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="actividad">
+    <h2>Actividad de autoevaluación</h2>
+    <p>Responde mentalmente y luego abre cada pregunta para comparar.</p>
+    <details>
+      <summary>1. La imagen y el disco original tienen el mismo SHA-256. ¿Qué se concluye?</summary>
+      <p>Que la copia es idéntica al original. No se concluye nada sobre quién creó los datos ni sobre si su contenido es verdadero.</p>
+    </details>
+    <details>
+      <summary>2. ¿Por qué se captura la RAM antes que el disco en un equipo encendido?</summary>
+      <p>Porque es más volátil: se pierde al apagar el equipo. El orden de volatilidad indica recolectar primero lo que desaparece más rápido.</p>
+    </details>
+    <details>
+      <summary>3. El historial muestra una descarga a las 14:32. ¿Prueba quién la hizo?</summary>
+      <p>No. Prueba actividad en un perfil de usuario y a una hora. Identificar a la persona requiere otras evidencias, como inicios de sesión, registros de acceso o testimonios.</p>
+    </details>
+  </section>
+
+  <section id="referencias">
+    <h2>Referencias</h2>
+    <ul class="refs">
+      <li>Brezinski, D., y Killalea, T. (2002). <i>Guidelines for evidence collection and archiving</i> (RFC 3227). Internet Engineering Task Force. <a href="https://www.rfc-editor.org/info/rfc3227">https://www.rfc-editor.org/info/rfc3227</a></li>
+      <li>ISO/IEC. (2012). <i>Information technology — Security techniques — Guidelines for identification, collection, acquisition and preservation of digital evidence</i> (ISO/IEC 27037:2012). International Organization for Standardization.</li>
+      <li>Kent, K., Chevalier, S., Grance, T., y Dang, H. (2006). <i>Guide to integrating forensic techniques into incident response</i> (NIST Special Publication 800-86). National Institute of Standards and Technology. <a href="https://csrc.nist.gov/pubs/sp/800/86/final">https://csrc.nist.gov/pubs/sp/800/86/final</a></li>
+    </ul>
+    <p>Los casos, hashes de muestra, dominios y fechas de esta página son de creación propia y ficticios. Los dominios usan las terminaciones reservadas <code>.example</code> y <code>.test</code>.</p>
+  </section>
+
+  
+  <section id="uso-ia">
+    <h2>Registro de uso de inteligencia artificial</h2>
+    <div class="tablebox">
+      <table>
+        <caption>Herramientas de IA usadas en este proyecto</caption>
+        <thead><tr><th>Herramienta</th><th>Para qué se usó</th><th>Qué se revisó o modificó</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Claude (Anthropic)</strong></td>
+            <td>Organizar la estructura del sitio, redactar borradores de textos y de los ejemplos ficticios, y escribir el código HTML, CSS y JavaScript, incluido el verificador de hash.</td>
+            <td>El autor revisó los textos contra las fuentes citadas, probó el sitio en computadora y teléfono, comprobó que los hashes de muestra coinciden con los valores calculados y adaptó el contenido y los casos.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>La IA fue un apoyo. Los datos de todos los ejemplos son inventados y no se cargó información real ni privada en ninguna herramienta.</p>
+  </section>
+
+  <div class="pager"><a href="cadena-de-custodia.html">← Cadena de custodia</a><a href="index.html">Inicio →</a></div>
+
+  <footer>Portal Informática Forense · Eleazar A. Castañeda · Informática Forense I (INF 140), Universidad de Panamá.</footer>
+</div>
+<script>
+(function () {
+  var ORIGINAL = "Evidencia ficticia 001 - Caso CF-2026-001 - Portal Informatica Forense";
+  var ORIGINAL_HASH = "e8e109161c9f5de67332a9edf201c7d59fb3e39f69818cd2cbc026e17eb2d2c1";
+  var input = document.getElementById("hash-in");
+  var out = document.getElementById("hash-out");
+  var status = document.getElementById("hash-status");
+  var seq = 0;
+
+  function hex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+  function compute() {
+    var my = ++seq;
+    if (!window.crypto || !crypto.subtle) {
+      out.textContent = "Tu navegador no permite calcular hashes en esta vista. Usa la tabla de valores de muestra.";
+      return;
+    }
+    crypto.subtle.digest("SHA-256", new TextEncoder().encode(input.value)).then(function (buf) {
+      if (my !== seq) return;
+      var h = hex(buf);
+      out.textContent = h;
+      if (h === ORIGINAL_HASH) {
+        status.textContent = "Coincide con el hash del texto original.";
+        status.className = "status same";
+      } else {
+        status.textContent = "No coincide con el hash del texto original. Cambió la entrada y cambió todo el resultado.";
+        status.className = "status diff";
+      }
+    }).catch(function () {
+      out.textContent = "No se pudo calcular el hash.";
+    });
+  }
+  input.addEventListener("input", compute);
+  document.getElementById("hash-reset").addEventListener("click", function () { input.value = ORIGINAL; compute(); });
+  document.getElementById("hash-flip").addEventListener("click", function () {
+    input.value = ORIGINAL.slice(0, -7) + "f" + ORIGINAL.slice(-6);
+    compute();
+  });
+  compute();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Informática Forense | Fundamentos</title>
+<meta name="description" content="Definición, objetivos, principios, historia, línea de tiempo, roles, ética y glosario de informática forense.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav" aria-label="Menú principal">
+    <a class="brand" href="index.html"><img src="logo.svg" alt="" width="34" height="34"> Portal Informática Forense</a>
+    <a class="item" href="index.html">Inicio</a>
+    <a class="item" href="fundamentos.html" aria-current="page">Fundamentos</a>
+    <a class="item" href="cadena-de-custodia.html">Cadena de custodia</a>
+    <a class="item" href="adquisicion-y-analisis.html">Adquisición y análisis</a>
+  </nav>
+
+  <header class="top">
+    <div class="eyebrow">Página 1 de 3 · Fundamentos</div>
+    <h1>Fundamentos de la informática forense</h1>
+    <p class="lead">Qué es, para qué sirve, bajo qué principios trabaja y quién interviene en una investigación.</p>
+    <ul class="toc" aria-label="Contenido de la página">
+      <li><a href="#definicion">Definición</a></li>
+      <li><a href="#principios">Principios</a></li>
+      <li><a href="#evidencia">Evidencia y artefactos</a></li>
+      <li><a href="#areas">Áreas y roles</a></li>
+      <li><a href="#etica">Ética</a></li>
+      <li><a href="#historia">Línea de tiempo</a></li>
+      <li><a href="#glosario">Glosario</a></li>
+      <li><a href="#referencias">Referencias</a></li>
+    </ul>
+  </header>
+
+  <section id="definicion">
+    <h2>Definición y objetivos</h2>
+    <p>La informática forense aplica métodos técnicos y jurídicos para obtener, conservar y examinar información almacenada o transmitida por medios digitales, con el fin de reconstruir hechos. Su producto final es un informe que otra persona pueda comprender y repetir.</p>
+    <p>Sus objetivos principales son:</p>
+    <ul>
+      <li><strong>Reconstruir lo ocurrido:</strong> qué pasó, cuándo y a través de qué sistema.</li>
+      <li><strong>Preservar la evidencia</strong> sin alterarla, para que conserve su valor.</li>
+      <li><strong>Sustentar decisiones:</strong> disciplinarias, civiles, penales o de respuesta a un incidente.</li>
+      <li><strong>Reportar con objetividad,</strong> separando lo observado de lo interpretado.</li>
+    </ul>
+  </section>
+
+  <section id="principios">
+    <h2>Principios: integridad, autenticidad, trazabilidad y reproducibilidad</h2>
+    <div class="grid3">
+      <div class="def"><h3>Integridad</h3><p>La evidencia no cambió desde que se obtuvo. Se comprueba comparando hashes antes y después del análisis.</p></div>
+      <div class="def"><h3>Autenticidad</h3><p>La evidencia es lo que se dice que es y viene de donde se dice. Se apoya en la documentación de origen y en la cadena de custodia.</p></div>
+      <div class="def"><h3>Trazabilidad</h3><p>Se puede seguir el recorrido completo de cada elemento: quién lo tuvo, cuándo, dónde y para qué.</p></div>
+      <div class="def"><h3>Reproducibilidad</h3><p>Otra persona, con la misma evidencia y los mismos pasos documentados, llega al mismo resultado.</p></div>
+    </div>
+    <div class="callout"><p>Estos cuatro principios se refuerzan entre sí. Un hash correcto prueba integridad, pero no autenticidad. Para esa hace falta el registro de custodia.</p></div>
+  </section>
+
+  <section id="evidencia">
+    <h2>Evidencia digital y artefactos digitales</h2>
+    <p>La <strong>evidencia digital</strong> es cualquier información en formato digital que pueda servir para esclarecer un hecho: un archivo, un correo, un registro de conexión, el contenido de la memoria de un equipo. Un <strong>artefacto digital</strong> es un rastro que deja el uso de un sistema o programa, como el historial del navegador, los metadatos de un documento o una entrada en un registro del sistema. En la página de <a href="adquisicion-y-analisis.html">Adquisición y análisis</a> se explican los más comunes.</p>
+  </section>
+
+  <section id="areas">
+    <h2>Áreas de aplicación, roles y responsabilidades</h2>
+    <h3>Áreas</h3>
+    <ul>
+      <li><strong>Equipos y discos:</strong> computadoras, memorias USB y unidades externas.</li>
+      <li><strong>Dispositivos móviles:</strong> teléfonos y tabletas.</li>
+      <li><strong>Redes:</strong> registros de conexiones y tráfico.</li>
+      <li><strong>Correo y servicios en la nube:</strong> mensajes, cuentas y archivos en línea.</li>
+      <li><strong>Memoria volátil:</strong> procesos y sesiones de un equipo encendido.</li>
+    </ul>
+    <h3>Roles</h3>
+    <div class="tablebox">
+      <table>
+        <caption>Roles en una investigación forense</caption>
+        <thead><tr><th>Rol</th><th>Responsabilidad</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Primer respondiente</strong></td><td>Llega primero a la escena, la asegura y evita que se altere la evidencia.</td></tr>
+          <tr><td><strong>Custodio de evidencia</strong></td><td>Recibe, guarda y entrega los elementos y mantiene el registro de custodia.</td></tr>
+          <tr><td><strong>Examinador forense</strong></td><td>Realiza la adquisición y prepara las copias de trabajo.</td></tr>
+          <tr><td><strong>Analista forense</strong></td><td>Interpreta los datos, relaciona hallazgos y redacta el informe técnico.</td></tr>
+          <tr><td><strong>Perito</strong></td><td>Explica y defiende el análisis ante la autoridad que lo solicita.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="etica">
+    <h2>Ética profesional</h2>
+    <ul>
+      <li><strong>Autorización:</strong> solo se examinan dispositivos y cuentas con permiso expreso.</li>
+      <li><strong>Imparcialidad:</strong> se informa lo que muestran los datos, aunque no confirme la hipótesis inicial.</li>
+      <li><strong>Confidencialidad:</strong> la información del caso no se comparte fuera de quienes deben conocerla.</li>
+      <li><strong>Transparencia:</strong> se documentan los pasos, las herramientas y los errores.</li>
+      <li><strong>Competencia:</strong> no se afirma lo que el análisis no sostiene.</li>
+    </ul>
+  </section>
+
+  <section id="historia">
+    <h2>Historia y evolución: línea de tiempo</h2>
+    <p>La disciplina creció a medida que los delitos y los incidentes informáticos exigieron normas y métodos comunes.</p>
+    <ol class="timeline">
+      <li><span class="yr">1978</span>Florida aprueba su ley de delitos informáticos, considerada posiblemente la primera de Estados Unidos. Castigaba, entre otras cosas, la modificación o eliminación no autorizada de datos (historyofinformation.com, s. f.).</li>
+      <li><span class="yr">2001</span>El Consejo de Europa adopta el Convenio sobre la Ciberdelincuencia (Budapest) el 23 de noviembre. Entra en vigor el 1 de julio de 2004 (Organización Mundial de la Propiedad Intelectual [OMPI], s. f.).</li>
+      <li><span class="yr">2002</span>Se publica la RFC 3227, con pautas para recolectar y archivar evidencia, incluido el orden de volatilidad (Brezinski y Killalea, 2002).</li>
+      <li><span class="yr">2006</span>El NIST publica la guía SP 800-86 para integrar técnicas forenses en la respuesta a incidentes (Kent et al., 2006).</li>
+      <li><span class="yr">2012</span>Se publica la norma ISO/IEC 27037 sobre identificación, recolección, adquisición y preservación de evidencia digital (ISO/IEC, 2012).</li>
+    </ol>
+  </section>
+
+  <section id="glosario">
+    <h2>Glosario</h2>
+    <div class="gloss"><dl class="glossary">
+      <div><dt>Evidencia digital</dt><dd>Información en formato digital que sirve para esclarecer un hecho.</dd></div>
+      <div><dt>Artefacto digital</dt><dd>Rastro que deja el uso de un sistema o programa, como un historial o un registro.</dd></div>
+      <div><dt>Cadena de custodia</dt><dd>Registro continuo de quién tuvo la evidencia, cuándo y con qué propósito.</dd></div>
+      <div><dt>Adquisición forense</dt><dd>Obtención controlada de los datos de un medio sin modificar el original.</dd></div>
+      <div><dt>Imagen forense</dt><dd>Archivo que contiene la copia exacta de un medio de almacenamiento.</dd></div>
+      <div><dt>Hash</dt><dd>Huella de longitud fija calculada a partir de unos datos. Cambia por completo si cambia un bit.</dd></div>
+      <div><dt>Integridad</dt><dd>Garantía de que la evidencia no fue modificada.</dd></div>
+      <div><dt>Metadatos</dt><dd>Datos que describen a otro dato, como fechas, tamaño o propietario de un archivo.</dd></div>
+      <div><dt>Bloqueador de escritura</dt><dd>Dispositivo que permite leer un medio e impide escribir en él.</dd></div>
+      <div><dt>Memoria volátil</dt><dd>Información que se pierde al apagar el equipo, como el contenido de la RAM.</dd></div>
+      <div><dt>Espacio no asignado</dt><dd>Zona del disco que ningún archivo activo ocupa, donde pueden quedar restos de datos borrados.</dd></div>
+      <div><dt>Spoofing</dt><dd>Falsificación de un dato de origen, por ejemplo el remitente de un correo.</dd></div>
+    </dl></div>
+  </section>
+
+  <section id="referencias">
+    <h2>Referencias</h2>
+    <ul class="refs">
+      <li>Brezinski, D., y Killalea, T. (2002). <i>Guidelines for evidence collection and archiving</i> (RFC 3227). Internet Engineering Task Force. <a href="https://www.rfc-editor.org/info/rfc3227">https://www.rfc-editor.org/info/rfc3227</a></li>
+      <li>historyofinformation.com. (s. f.). <i>The Florida Computer Crimes Act, probably the first U. S. legislation against computer crimes, becomes law</i>. <a href="https://historyofinformation.com/detail.php?entryid=3888">https://historyofinformation.com/detail.php?entryid=3888</a></li>
+      <li>ISO/IEC. (2012). <i>Information technology — Security techniques — Guidelines for identification, collection, acquisition and preservation of digital evidence</i> (ISO/IEC 27037:2012). International Organization for Standardization.</li>
+      <li>Kent, K., Chevalier, S., Grance, T., y Dang, H. (2006). <i>Guide to integrating forensic techniques into incident response</i> (NIST Special Publication 800-86). National Institute of Standards and Technology. <a href="https://csrc.nist.gov/pubs/sp/800/86/final">https://csrc.nist.gov/pubs/sp/800/86/final</a></li>
+      <li>Organización Mundial de la Propiedad Intelectual. (s. f.). <i>Convenio sobre la Ciberdelincuencia (Budapest)</i>. WIPO Lex. <a href="https://www.wipo.int/wipolex/es/treaties/details/952">https://www.wipo.int/wipolex/es/treaties/details/952</a></li>
+    </ul>
+  </section>
+
+  <div class="pager"><a href="index.html">← Inicio</a><a href="cadena-de-custodia.html">Cadena de custodia →</a></div>
+  <footer>Portal Informática Forense · Eleazar A. Castañeda · Informática Forense I (INF 140), Universidad de Panamá.</footer>
+</div>
+</body>
+</html>
